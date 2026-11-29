@@ -21,7 +21,7 @@
 <link rel="preload" href="cn-dmserif.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="cn-franklin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="cn-window.webp" as="image" />
-<!-- 시안 도메인 = contty-sample.lgt3232.workers.dev. 고객 인계 시 grep lgt3232 → canonical·og:url·og:image·JSON-LD url/image 치환 -->
+<!-- 시안 도메인 = contty-sample.lgt3232.workers.dev. 고객 인계 시 4페이지 모두 grep lgt3232 → canonical·og:url·og:image·JSON-LD url/image 치환 -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -31,6 +31,7 @@
   "image": "https://contty-sample.lgt3232.workers.dev/og-contty.jpg",
   "telephone": "+82-507-1311-8124",
   "servesCuisine": "Brunch, Coffee, Wine",
+  "hasMenu": "https://contty-sample.lgt3232.workers.dev/menu",
   "address": { "@type": "PostalAddress", "streetAddress": "창이대로460번길 13 202호", "addressLocality": "창원시 성산구", "addressRegion": "경상남도", "addressCountry": "KR" },
   "openingHoursSpecification": [
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "11:00", "closes": "23:00" }
@@ -38,165 +39,18 @@
   "sameAs": ["https://www.instagram.com/contty.ch.2f/"]
 }
 </script>
-<style>
-@font-face{ font-family:"CN Serif"; font-weight:400; font-display:swap; src:url("cn-dmserif.woff2") format("woff2"); }
-@font-face{ font-family:"CN Serif"; font-style:italic; font-weight:400; font-display:swap; src:url("cn-dmserif-italic.woff2") format("woff2"); }
-@font-face{ font-family:"CN Gothic"; font-weight:600; font-display:swap; src:url("cn-franklin.woff2") format("woff2"); }
-@font-face{ font-family:"CN Sans"; font-weight:400 700; font-display:swap; src:url("cn-pretendard.woff2") format("woff2"); }
-
-:root{
-  --paper:#F7F6F3;       /* 깔끔한 오프화이트 (v0.1 크림보다 덜 노랗게) */
-  --paper-2:#EEECE7;
-  --ink:#1C1B1A;         /* 16.9:1 */
-  --soft:#5E5B57;        /* 6.3:1 */
-  --red:#A91E23;         /* 로고 빨강 실측 · 로고 · 채움 버튼 · 대문자 라벨 (6.6:1) */
-  --amber:#E0964A;       /* 주황 유리 조명 · 어두운 푸터에서만 */
-  --check-a:#2E2D2B;     /* 체크 바닥 띠 · 먹 */
-  --check-b:#E4E2DD;
-  --line:#D9D6D0;
-  --dark:#1C1B1A;
-  --serif:"CN Serif","CN Sans",Georgia,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --gothic:"CN Gothic","CN Sans",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --sans:"CN Sans",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --wrap:1160px;
-  --r:2px;
-}
-*,*::before,*::after{ box-sizing:border-box; }
-html{ -webkit-text-size-adjust:100%; }
-body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.75; word-break:keep-all; overflow-wrap:break-word; }
-img{ max-width:100%; height:auto; display:block; }
-a{ color:inherit; text-decoration:none; }
-h1,h2,h3,p{ margin:0; }
-:focus-visible{ outline:2px solid var(--red); outline-offset:3px; }
-.wrap{ width:min(100% - 40px, var(--wrap)); margin:0 auto; }
-.sec{ padding:96px 0; }
-@media (min-width:900px){ .sec{ padding:136px 0; } }
-.alt{ background:var(--paper-2); }
-
-/* 라벨: 뉴욕 간판식 대문자 고딕 */
-.label{ font-family:var(--gothic); font-weight:600; font-size:.76rem; line-height:1.4; letter-spacing:.16em; text-transform:uppercase; color:var(--red); }
-.h2{ margin-top:14px; font-family:var(--serif); font-weight:400; font-size:clamp(2.3rem,5.4vw,3.6rem); line-height:1.08; letter-spacing:-.005em; }
-.ko{ margin-top:12px; font-size:.95rem; color:var(--soft); }
-.desc{ margin-top:18px; max-width:30em; color:var(--soft); font-size:1.02rem; }
-
-/* 체크 바닥 띠 */
-.check{ height:14px; background:conic-gradient(var(--check-a) 25%, var(--check-b) 0 50%, var(--check-a) 0 75%, var(--check-b) 0) 0 0 / 28px 28px; }
-
-.btn{ display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:0 24px; border:1.5px solid var(--ink); border-radius:var(--r); font-family:var(--gothic); font-weight:600; font-size:.82rem; letter-spacing:.1em; text-transform:uppercase; transition:background .2s ease, color .2s ease, transform .15s ease; }
-.btn.fill{ background:var(--red); border-color:var(--red); color:#fff; }
-.btn:active{ transform:scale(.98); }
-@media (hover:hover){ .btn:not(.fill):hover{ background:var(--ink); color:var(--paper); } .btn.fill:hover{ background:#8C171B; border-color:#8C171B; } }
-
-/* 헤더 */
-.site-head{ position:sticky; top:0; z-index:50; background:rgba(247,246,243,.96); border-bottom:1px solid var(--ink); }
-.site-head .wrap{ display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:64px; }
-.brand img{ width:96px; }
-.nav{ display:none; gap:30px; font-family:var(--gothic); font-weight:600; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; }
-@media (min-width:900px){ .nav{ display:flex; } }
-@media (hover:hover){ .nav a:hover{ color:var(--red); } }
-.head-cta{ min-height:40px; padding:0 16px; font-size:.74rem; }
-@media (max-width:899px){ .head-cta{ display:none; } }
-
-/* 히어로 */
-.hero .wrap{ display:grid; gap:36px; padding:48px 0 76px; align-items:center; }
-@media (min-width:900px){ .hero .wrap{ grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:72px; padding:84px 0 120px; } }
-.hero h1{ margin-top:18px; font-family:var(--serif); font-weight:400; font-size:clamp(3.4rem,9vw,6.2rem); line-height:.98; letter-spacing:-.01em; }
-.hero h1 em{ font-style:italic; }
-.hero .ko{ margin-top:18px; font-size:1rem; }
-.hero .lead{ margin-top:20px; max-width:27em; color:var(--soft); font-size:1.04rem; }
-.hero .cta{ display:flex; flex-wrap:wrap; gap:10px; margin-top:30px; }
-.hero figure{ margin:0; }
-.hero figure img{ width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:var(--r); }
-
-/* 섹션 머리: 위쪽 가는 먹선 (메뉴판 느낌) */
-.head{ display:grid; gap:4px; margin-bottom:48px; padding-top:22px; border-top:1px solid var(--ink); }
-@media (min-width:900px){ .head{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:64px; align-items:end; margin-bottom:60px; } .head .desc{ margin-top:0; justify-self:end; } }
-
-/* 브런치 */
-.menu{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 14px; }
-@media (min-width:900px){ .menu{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px 24px; } }
-.menu figure{ margin:0; }
-.menu img{ width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:var(--r); }
-.menu figcaption{ margin-top:12px; padding-top:10px; border-top:1px solid var(--line); font-family:var(--serif); font-size:1.18rem; line-height:1.3; }
-.menu figcaption span{ display:block; margin-top:4px; font-family:var(--sans); font-size:.84rem; color:var(--soft); }
-
-/* 커피에서 술까지 */
-.drinks .wrap{ display:grid; gap:44px; align-items:center; }
-@media (min-width:900px){ .drinks .wrap{ grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:80px; } }
-.duo{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:end; }
-@media (min-width:900px){ .duo{ gap:20px; } }
-.duo figure{ margin:0; }
-.duo img{ width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:var(--r); }
-.duo figure:last-child img{ aspect-ratio:3/5; }
-.pours{ margin:28px 0 0; padding:0; list-style:none; border-top:1px solid var(--ink); }
-.pours li{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:12px 0; border-bottom:1px solid var(--line); }
-.pours b{ font-family:var(--serif); font-weight:400; font-size:1.28rem; }
-.pours span{ font-size:.86rem; color:var(--soft); }
-.drinks .note{ margin-top:22px; font-size:.95rem; color:var(--soft); }
-.drinks .note b{ color:var(--ink); font-weight:600; }
-
-/* 공간 */
-.space-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-.space-grid figure{ margin:0; }
-.space-grid img{ width:100%; height:100%; object-fit:cover; border-radius:var(--r); }
-.space-grid .a{ grid-column:1 / -1; aspect-ratio:3/2; }
-.space-grid .b, .space-grid .c, .space-grid .d, .space-grid .e{ aspect-ratio:3/4; }
-@media (min-width:900px){
-  .space-grid{ grid-template-columns:repeat(12,minmax(0,1fr)); grid-auto-rows:110px; gap:20px; }
-  .space-grid .a{ grid-column:1 / 8; grid-row:span 5; aspect-ratio:auto; }
-  .space-grid .b{ grid-column:8 / 13; grid-row:span 5; aspect-ratio:auto; }
-  .space-grid .c{ grid-column:1 / 5; grid-row:span 4; aspect-ratio:auto; }
-  .space-grid .d{ grid-column:5 / 9; grid-row:span 4; aspect-ratio:auto; }
-  .space-grid .e{ grid-column:9 / 13; grid-row:span 4; aspect-ratio:auto; }
-}
-
-/* 오시는 길 */
-.visit .wrap{ display:grid; gap:44px; }
-@media (min-width:900px){ .visit .wrap{ grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:72px; align-items:center; } }
-.info{ margin:28px 0 0; }
-.info div{ display:grid; grid-template-columns:minmax(0,92px) minmax(0,1fr); gap:12px; padding:15px 0; border-top:1px solid var(--line); }
-.info div:first-child{ border-top-color:var(--ink); }
-.info div:last-child{ border-bottom:1px solid var(--line); }
-.info dt{ padding-top:3px; font-family:var(--gothic); font-weight:600; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; }
-.info dd{ margin:0; color:var(--soft); }
-.info dd b{ color:var(--ink); font-weight:600; }
-.info dd small{ display:block; margin-top:4px; font-size:.88rem; }
-.visit .cta{ margin-top:26px; display:flex; flex-wrap:wrap; gap:10px; }
-.visit-right{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-.visit-right img{ width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:var(--r); }
-.map{ width:100%; height:100%; min-height:260px; border:0; border-radius:var(--r); background:var(--paper); }
-
-/* 푸터 */
-.foot{ background:var(--dark); color:var(--paper); text-align:center; padding:60px 0 calc(110px + env(safe-area-inset-bottom)); font-size:.88rem; }
-@media (min-width:900px){ .foot{ padding:76px 0; } }
-.foot img{ width:140px; margin:0 auto 18px; }
-.foot .line{ font-family:var(--serif); font-style:italic; font-size:1.7rem; line-height:1.2; color:var(--amber); }
-.foot .line-ko{ margin-top:6px; color:#BDB9B3; }
-.foot .muted{ margin-top:18px; color:#BDB9B3; }
-.foot .muted + .muted{ margin-top:6px; }
-.foot a{ text-decoration:underline; text-underline-offset:3px; }
-
-/* 모바일 하단 바 (불투명) */
-.quick{ position:fixed; left:0; right:0; bottom:0; z-index:60; display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr); gap:6px; padding:8px 10px calc(8px + env(safe-area-inset-bottom)); background:var(--paper); border-top:1px solid var(--ink); }
-.quick a{ display:flex; align-items:center; justify-content:center; min-height:48px; border:1.5px solid var(--ink); border-radius:var(--r); font-family:var(--gothic); font-weight:600; font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; background:var(--paper); }
-.quick a.fill{ background:var(--red); border-color:var(--red); color:#fff; }
-@media (min-width:900px){ .quick{ display:none; } }
-
-/* 리빌: 사진 로드 후 페이드 (setInterval) */
-.js .reveal{ opacity:0; transform:translateY(14px); transition:opacity .7s ease, transform .7s ease; }
-.js .reveal.in{ opacity:1; transform:none; }
-@media print{ .js .reveal{ opacity:1; transform:none; } }
-</style>
+<link rel="stylesheet" href="cn.css" />
 <noscript><style>.reveal{ opacity:1 !important; transform:none !important; }</style></noscript>
 <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body data-page="home">
 <header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="contty home"><img src="cn-logo.webp" alt="contty" width="560" height="316" /></a>
-    <nav class="nav" aria-label="Main"><a href="#brunch">Brunch</a><a href="#drinks">Coffee &amp; Bar</a><a href="#space">The Room</a><a href="#visit">Visit</a></nav>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="contty home"><img src="cn-logo.webp" alt="contty" width="560" height="316" /></a>
+    <nav class="nav" aria-label="Main"><a href="/menu">Menu</a><a href="/space">The Room</a><a href="/visit">Visit</a></nav>
     <a class="btn fill head-cta" href="https://map.naver.com/p/entry/place/2011364242" target="_blank" rel="noopener">Directions</a>
   </div>
+  <nav class="nav snav" aria-label="Pages"><a href="/menu">Menu</a><a href="/space">The Room</a><a href="/visit">Visit</a></nav>
 </header>
 
 <main id="top">
@@ -208,8 +62,8 @@ h1,h2,h3,p{ margin:0; }
         <p class="ko" lang="ko">빠르지 않아도 괜찮은 시간</p>
         <p class="lead">A second-floor brunch café and bar on Garosu-gil, Changwon. Vintage furniture, plants and easy music, from a late breakfast to a glass at night.</p>
         <div class="cta">
-          <a class="btn fill" href="https://map.naver.com/p/entry/place/2011364242" target="_blank" rel="noopener">Get directions</a>
-          <a class="btn" href="tel:050713118124">Call</a>
+          <a class="btn fill" href="/menu">See the menu</a>
+          <a class="btn" href="https://map.naver.com/p/entry/place/2011364242" target="_blank" rel="noopener">Get directions</a>
         </div>
       </div>
       <figure class="reveal"><img src="cn-window.webp" alt="Window seats and wooden chairs under orange glass lamps" width="1100" height="1465" fetchpriority="high" /></figure>
@@ -218,83 +72,32 @@ h1,h2,h3,p{ margin:0; }
 
   <div class="check" aria-hidden="true"></div>
 
-  <section class="sec" id="brunch" aria-labelledby="brunch-h">
+  <section class="sec" aria-labelledby="ways-h">
     <div class="wrap">
       <div class="head reveal">
-        <div><p class="label">Brunch &amp; Dessert</p><h2 id="brunch-h" class="h2">Late morning plates</h2><p class="ko" lang="ko">늦은 아침의 한 접시</p></div>
-        <p class="desc">Brunch, pasta and dessert, served from 11 a.m. for days that start slowly.</p>
+        <div><p class="label">From 11 a.m. to 11 p.m.</p><h2 id="ways-h" class="h2">One room, all day</h2><p class="ko" lang="ko">늦은 아침부터 밤의 한 잔까지</p></div>
+        <p class="desc">contty gives familiar Korean flavors a new take. Brunch and pasta by day, coffee, wine, brandy and traditional Korean spirits into the night.</p>
       </div>
-      <div class="menu">
-        <figure class="reveal"><img src="cn-brunch.webp" alt="Brunch plate with sausage, fried egg, beans and bread" width="900" height="1200" loading="lazy" /><figcaption>Brunch plate<span lang="ko">브런치 플레이트</span></figcaption></figure>
-        <figure class="reveal"><img src="cn-soup.webp" alt="Cream soup and bread on a light blue plate" width="800" height="879" loading="lazy" /><figcaption>Soup &amp; bread<span lang="ko">수프와 빵</span></figcaption></figure>
-        <figure class="reveal"><img src="cn-pasta.webp" alt="Tomato pasta on a wide plate" width="800" height="1067" loading="lazy" /><figcaption>Tomato pasta<span lang="ko">토마토 파스타</span></figcaption></figure>
-        <figure class="reveal"><img src="cn-risotto.webp" alt="Herb risotto topped with meat" width="800" height="1067" loading="lazy" /><figcaption>Risotto<span lang="ko">리조또</span></figcaption></figure>
-        <figure class="reveal"><img src="cn-cheesecake.webp" alt="Basque cheesecake with cream" width="800" height="1061" loading="lazy" /><figcaption>Basque cheesecake<span lang="ko">바스크 치즈케이크</span></figcaption></figure>
-        <figure class="reveal"><img src="cn-croissant.webp" alt="A tray piled with croissants" width="900" height="1200" loading="lazy" /><figcaption>Croissants<span lang="ko">크루아상</span></figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec alt drinks" id="drinks" aria-labelledby="drinks-h">
-    <div class="wrap">
-      <div class="duo">
-        <figure class="reveal"><img src="cn-bottles.webp" alt="Bottles lined up on a lit wooden shelf" width="900" height="1200" loading="lazy" /></figure>
-        <figure class="reveal"><img src="cn-counter.webp" alt="Counter and window under an orange lamp" width="900" height="1199" loading="lazy" /></figure>
-      </div>
-      <div class="reveal">
-        <p class="label">Coffee &amp; Bar</p>
-        <h2 id="drinks-h" class="h2">From coffee<br />to a glass</h2>
-        <p class="ko" lang="ko">커피에서 와인, 전통주까지</p>
-        <p class="desc">contty gives familiar Korean flavors a new take. Coffee, wine, brandy and traditional Korean spirits, flowing naturally from one to the next.</p>
-        <ul class="pours">
-          <li><b>Coffee</b><span lang="ko">커피</span></li>
-          <li><b>Wine</b><span lang="ko">와인</span></li>
-          <li><b>Brandy</b><span lang="ko">브랜디</span></li>
-          <li><b>Korean spirits</b><span lang="ko">전통주</span></li>
-        </ul>
-        <p class="note">Open <b>until 11 p.m.</b> · Last order 10 p.m.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="space" aria-labelledby="space-h">
-    <div class="wrap">
-      <div class="head reveal">
-        <div><p class="label">Vintage, plants &amp; music</p><h2 id="space-h" class="h2">Upstairs on Garosu-gil</h2><p class="ko" lang="ko">가로수길의 아늑한 2층</p></div>
-        <p class="desc">Easy music, vintage furniture and plants. A cozy room one floor above the street.</p>
-      </div>
-      <div class="space-grid">
-        <figure class="a reveal"><img src="cn-bar.webp" alt="Bar seats along the long street-side window and a checkered floor" width="1200" height="1600" loading="lazy" /></figure>
-        <figure class="b reveal"><img src="cn-sofa.webp" alt="Black leather sofa, wooden table and a red checked rug" width="900" height="1200" loading="lazy" /></figure>
-        <figure class="c reveal"><img src="cn-audio.webp" alt="Vintage audio and round speakers beside plants" width="800" height="1067" loading="lazy" /></figure>
-        <figure class="d reveal"><img src="cn-plants.webp" alt="Potted plants in a window corner on the checkered floor" width="800" height="1067" loading="lazy" /></figure>
-        <figure class="e reveal"><img src="cn-room.webp" alt="A long table under round lamps" width="900" height="1200" loading="lazy" /></figure>
+      <div class="ways">
+        <a class="way reveal" href="/menu"><img src="cn-mn-breakfast.webp" alt="English breakfast with sausages, bacon, egg, beans and sourdough" width="600" height="800" loading="lazy" /><h3>Brunch &amp; Pasta</h3><p class="ko" lang="ko">늦은 아침의 한 접시</p><span class="go">Menu</span></a>
+        <a class="way reveal" href="/menu#bar"><img src="cn-bottles.webp" alt="Bottles lined up on a lit wooden shelf" width="900" height="1200" loading="lazy" /><h3>Coffee &amp; Bar</h3><p class="ko" lang="ko">커피에서 와인, 전통주까지</p><span class="go">Drinks</span></a>
+        <a class="way reveal" href="/space"><img src="cn-sofa.webp" alt="Black leather sofa, wooden table and a red checked rug" width="900" height="1200" loading="lazy" /><h3>The Room</h3><p class="ko" lang="ko">가로수길의 아늑한 2층</p><span class="go">See the room</span></a>
       </div>
     </div>
   </section>
 
   <div class="check" aria-hidden="true"></div>
 
-  <section class="sec alt visit" id="visit" aria-labelledby="visit-h">
+  <section class="sec alt hours" aria-labelledby="hours-h">
     <div class="wrap">
       <div class="reveal">
-        <p class="label">Find us · 2F</p>
-        <h2 id="visit-h" class="h2">Visit</h2>
-        <p class="ko" lang="ko">오시는 길</p>
-        <dl class="info">
-          <div><dt>Address</dt><dd lang="ko"><b>경남 창원시 성산구 창이대로460번길 13 202호</b><small>이탈리아 퀴진 라타나 건물 2층</small></dd></div>
-          <div><dt>Finding us</dt><dd>Look for the <b>notag dept</b> sign at the entrance and head up to the 2nd floor.<small lang="ko">입구 notag dept 간판 → 2층 · 콘띠샵도 같은 층이에요.</small></dd></div>
-          <div><dt>Hours</dt><dd><b>11:00 – 23:00</b> · Last order 22:00<small>Closed Tuesdays <span lang="ko">· 매주 화요일 휴무</span></small></dd></div>
-          <div><dt>Phone</dt><dd><a href="tel:050713118124"><b>0507-1311-8124</b></a></dd></div>
-        </dl>
-        <div class="cta">
-          <a class="btn fill" href="https://map.naver.com/p/entry/place/2011364242" target="_blank" rel="noopener">Naver Map</a>
-          <a class="btn" href="https://www.instagram.com/contty.ch.2f/" target="_blank" rel="noopener">Instagram</a>
-        </div>
+        <p class="label">Hours · 2F, Garosu-gil</p>
+        <h2 id="hours-h" class="big">11:00 – 23:00</h2>
+        <p class="ko">Last order 22:00 · Closed Tuesdays <span lang="ko">· 매주 화요일 휴무</span></p>
       </div>
-      <div class="visit-right reveal">
-        <img src="cn-sign.webp" alt="contty sandwich board at the entrance: brunch cafe &amp; bar, 2f" width="800" height="1067" loading="lazy" />
-        <iframe class="map" title="Map to contty" src="https://www.google.com/maps?q=%EA%B2%BD%EB%82%A8%20%EC%B0%BD%EC%9B%90%EC%8B%9C%20%EC%84%B1%EC%82%B0%EA%B5%AC%20%EC%B0%BD%EC%9D%B4%EB%8C%80%EB%A1%9C460%EB%B2%88%EA%B8%B8%2013&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="cta reveal">
+        <a class="btn fill" href="/visit">Plan your visit</a>
+        <a class="btn" href="tel:050713118124">Call</a>
       </div>
     </div>
   </section>
@@ -316,54 +119,6 @@ h1,h2,h3,p{ margin:0; }
   <a href="https://www.instagram.com/contty.ch.2f/" target="_blank" rel="noopener">Instagram</a>
 </div>
 
-<script>
-(function(){
-  /* 리빌: 사진 로드 후 페이드 + 폰트 준비 후 시작 */
-  function show(el){
-    if(el._wait) return;
-    var imgs=el.tagName==='IMG'?[el]:[].slice.call(el.querySelectorAll('img'));
-    var left=imgs.filter(function(i){ return !i.complete; });
-    if(!left.length){ el.classList.add('in'); return; }
-    el._wait=true; var n=left.length;
-    var fin=function(){ if(--n<=0) el.classList.add('in'); };
-    left.forEach(function(i){
-      if(i.loading==='lazy') i.loading='eager';
-      i.addEventListener('load',fin,{once:true}); i.addEventListener('error',fin,{once:true});
-    });
-    setTimeout(function(){ el.classList.add('in'); },2500);
-  }
-  var pending=[].slice.call(document.querySelectorAll('.reveal'));
-  function tick(){
-    if(!pending.length){ clearInterval(t); return; }
-    if(window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4){
-      pending.forEach(show); pending=[]; return;
-    }
-    var line=window.innerHeight*0.92;
-    pending=pending.filter(function(el){
-      if(el.getBoundingClientRect().top < line){ show(el); return false; }
-      return true;
-    });
-  }
-  var t, started=false;
-  function start(){ if(started) return; started=true; tick(); t=setInterval(tick,120); }
-  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(start); }
-  setTimeout(start,1200);
-  /* 앵커 스크롤 */
-  var head=document.querySelector('.site-head');
-  [].forEach.call(document.querySelectorAll('a[href^="#"]'),function(a){
-    a.addEventListener('click',function(e){
-      var id=a.getAttribute('href'); var el=id==='#top'?document.body:document.querySelector(id);
-      if(!el) return; e.preventDefault();
-      var s0=window.pageYOffset, end=id==='#top'?0:el.getBoundingClientRect().top+s0-head.offsetHeight+1;
-      var t0=Date.now(), dur=560;
-      var iv=setInterval(function(){
-        var p=Math.min((Date.now()-t0)/dur,1), e2=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
-        window.scrollTo(0,s0+(end-s0)*e2);
-        if(p>=1) clearInterval(iv);
-      },16);
-    });
-  });
-})();
-</script>
+<script src="cn.js"></script>
 </body>
 </html>
