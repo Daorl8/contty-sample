@@ -2,7 +2,7 @@
 @font-face{ font-family:"CN Serif"; font-weight:400; font-display:swap; src:url("cn-dmserif.woff2") format("woff2"); }
 @font-face{ font-family:"CN Serif"; font-style:italic; font-weight:400; font-display:swap; src:url("cn-dmserif-italic.woff2") format("woff2"); }
 @font-face{ font-family:"CN Gothic"; font-weight:600; font-display:swap; src:url("cn-franklin.woff2") format("woff2"); }
-@font-face{ font-family:"CN Sans"; font-weight:400 700; font-display:swap; src:url("cn-pretendard-v02.woff2") format("woff2"); }
+@font-face{ font-family:"CN Sans"; font-weight:400 700; font-display:swap; src:url("cn-pretendard-v03.woff2") format("woff2"); }
 
 :root{
   --paper:#F7F6F3;       /* 깔끔한 오프화이트 */
@@ -122,6 +122,9 @@ h1,h2,h3,p{ margin:0; }
 .item h3, .row h3{ font-size:1.02rem; font-weight:600; line-height:1.45; }
 .item h3{ margin-top:14px; padding-top:10px; border-top:1px solid var(--line); }
 .item p, .row p{ margin-top:6px; font-size:.86rem; line-height:1.6; color:var(--soft); }
+.item .meta{ display:block; margin-top:4px; font-size:.8rem; color:var(--soft); }
+.shop-foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 24px; margin-top:48px; padding-top:24px; border-top:1px solid var(--ink); }
+.shop-foot p{ max-width:34em; font-size:.92rem; color:var(--soft); }
 .price{ display:block; margin-top:8px; font-weight:600; font-size:.92rem; color:var(--ink); }
 .price.ask{ font-weight:400; color:var(--soft); }
 .rows{ margin:36px 0 0; padding:0; list-style:none; border-top:1px solid var(--ink); }
@@ -197,3 +200,4 @@ h1,h2,h3,p{ margin:0; }
 .js .reveal.is-in{ opacity:1; transform:none; }
 @media print{ .js .reveal{ opacity:1; transform:none; } }
 @media (prefers-reduced-motion:reduce){ .js .reveal{ transition:opacity .4s ease; transform:none; } }
+.shop .mgrid{ margin-top:0; }
